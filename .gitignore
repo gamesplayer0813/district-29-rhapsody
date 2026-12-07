@@ -1,0 +1,18 @@
+# Local AI / Agent project rules (keep private, do not push to public repo)
+GEMINI.md
+AGENTS.md
+CLAUDE.md
+.agents/
+.agent/
+_agents/
+_agent/
+
+# Raw archive backups & Word temp files
+*.zip
+~$*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
