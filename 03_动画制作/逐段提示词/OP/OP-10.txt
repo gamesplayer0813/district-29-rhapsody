@@ -1,0 +1,6 @@
+Punchy Japanese 2D cel animation, brush-ink contours, two-tone shadows, arcade cyan, hot pink and sunset rust. Crisp poses, grounded weight shifts, razor-fast follow-through, comic holds.
+Crowded underground arena seen from the front row. A steel rail cuts across the spectator’s view.
+16:9. Use portraits for character design only. Recompose for widescreen. Animate real movement. Keep identities consistent. Clean picture without captions or titles. Silent footage for an external score.
+Shot 1 (0-3s): From white, resolve into ice in a spectator's soda. The stadium tremor sends concentric ripples across the cup beside @image1.
+Shot 2 (3-6s): Over the shoulder of @image1 in a navy jacket, thin cyan hexagonal shields rise in nested rings beyond obstructing front-row railings.
+Shot 3 (6-10s): Locked arena wide, towering steel doors part. @image2 in plain white drifts forward, bare feet hovering a handspan above the stone.
