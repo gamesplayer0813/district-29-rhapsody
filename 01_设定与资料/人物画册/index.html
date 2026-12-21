@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物画册 · 二十九区魔法少女狂想曲</title>
+<style>
+:root{--ink:#1b3042;--paper:#f7f3e9;--rule:#cfc6b2;--red:#923d31;--muted:#605e56;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1380px,91%);background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.name{font-family:var(--serif);font-weight:700}
+a,button{color:inherit}
+button,input,select{font:inherit}
+button{background:none;border:none;text-align:inherit;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #b44e29;outline-offset:3px}
+header{padding:26px 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+header small{letter-spacing:.17em;font-size:14px}
+h1{font-size:clamp(36px,4vw,54px);line-height:1.15;letter-spacing:.1em;margin-top:6px}
+header b{font-weight:500;font-size:14px;letter-spacing:.1em;color:var(--red)}
+nav{display:flex;align-items:center;gap:16px;border-block:1px solid var(--ink);padding:10px 0;position:sticky;top:0;z-index:1;background:var(--paper)}
+select,input{border:1px solid var(--rule);border-radius:3px;padding:6px 10px;background:#fffcf5;color:var(--ink);min-width:0;height:42px}
+input{width:min(36%,340px)}
+select{width:245px}
+#count{margin-left:auto;white-space:nowrap;font:15px ui-monospace,monospace;color:var(--muted)}
+#reset{color:var(--red);padding:6px;white-space:nowrap}
+section{padding-top:30px;scroll-margin-top:76px}
+h2{font-size:23px;display:flex;gap:14px;align-items:center;line-height:1.35;margin:0 0 16px}
+h2::after{content:"";height:1px;flex:1;background:var(--rule)}
+h2 i{color:var(--red);font:italic 22px Georgia,serif;min-width:26px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+.card{min-width:0;display:flex;flex-direction:column}
+.card img{display:block;width:100%;height:auto;aspect-ratio:2/3;background:#ded9cb;box-shadow:0 3px 8px #2c231717}
+.card:hover img{outline:2px solid var(--red);outline-offset:3px}
+.card:hover .name{color:var(--red)}
+.name{display:block;font-size:21px;margin:9px 0 0;line-height:1.5}
+.role{font-size:14px;color:var(--muted)}
+#empty{padding:14vh 0;text-align:center}
+footer{margin:46px 0 20px;border-top:1px solid var(--rule);padding:20px 0 30px;font-size:14px;color:var(--muted)}
+footer a{margin-right:12px}
+footer p{margin-bottom:9px}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#13212e;color:#fff5dc;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:none}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,400px);grid-template-rows:minmax(0,1fr)}
+dialog::backdrop{background:#13212e}
+#plate{display:flex;min-height:0;align-items:center;justify-content:center;position:relative;background:#0c151c;touch-action:pan-y pinch-zoom}
+#plate img{width:100%;height:100%;object-fit:contain}
+aside{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:clamp(20px,3vw,50px);overflow:auto}
+#close{position:absolute;z-index:2;top:12px;right:14px;padding:4px 14px;font:28px/36px Arial;background:#13212ee6;border-radius:4px}
+#folio{font-size:13px;color:#eac085;letter-spacing:.14em}
+h3{font-size:clamp(28px,3vw,46px);line-height:1.2}
+#sub{display:block;margin:8px 0;color:#f2c58d}
+#note{line-height:1.9}
+.moves,.links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.moves{justify-content:space-between}
+.moves button{border:1px solid #ffffff6b;padding:6px 16px;border-radius:3px;font-size:20px}
+.moves button:disabled{opacity:.35;cursor:default}
+.moves button:not(:disabled):hover,#close:hover{background:#f6e8cf;color:var(--ink)}
+.links a{font-size:14px;text-underline-offset:4px}
+#pos{color:#d9d5c9;font:14px ui-monospace,monospace}
+@media(max-width:990px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:10px}}
+@media(max-width:760px) and (orientation:portrait){
+ dialog[open]{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+ aside{padding:12px 18px max(16px,env(safe-area-inset-bottom));gap:8px;max-height:42dvh;justify-content:start}
+ aside>div:first-child{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ #folio{width:100%;letter-spacing:.04em}h3{font-size:24px}#sub{margin:0;font-size:14px}
+ #note{font-size:14px;line-height:1.45}.moves button{line-height:26px}
+}
+@media(max-width:700px){
+ header{display:block;padding:18px 0 12px}header small{font-size:12px}
+ header b{display:block;margin-top:8px;letter-spacing:0;font-size:12px}
+ nav{display:grid;grid-template-columns:1fr auto auto;gap:6px;padding:7px 0}
+ input{grid-column:1/-1}input,select{width:100%;height:38px;font-size:16px}
+ #count{font-size:13px}section{padding-top:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ h2{font-size:20px;gap:6px}.name{font-size:18px;margin-top:6px}.role{font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape){aside{justify-content:start;padding:12px 18px;gap:8px}#note{font-size:14px;line-height:1.5}#folio{display:block;padding-right:40px}#sub{margin:4px 0}}
+</style>
+<header>
+  <div><small>二十九区魔法少女狂想曲</small><h1>人物画册</h1></div>
+  <b>全十二卷　／　含完结剧透</b>
+</header>
+<nav aria-label="筛选画作">
+  <input id="search" type="search" aria-label="搜索画作" placeholder="搜索人物、道具或章节" autocomplete="off">
+  <select id="group" aria-label="选择分组"><option value="">全部分组</option></select>
+  <button id="reset" type="button">重置</button><output id="count" aria-live="polite"></output>
+</nav>
+<main id="album"></main>
+<p id="empty" hidden>没找到对应的画。试试别的名字，或重置筛选。</p>
+<noscript>请启用 JavaScript，或打开同目录的 README.md 图册。</noscript>
+<footer>
+  <p>选图放大，右键或长按图片保存。用方向键或左右滑动翻页，按 Esc 返回。章节链接在联网时打开。图中服饰与道具取自角色档案，未写明的长相和场景组合为插画设想。</p>
+  <a href="https://github.com/gamesplayer0813/district-29-rhapsody">原作 · Gamer0813</a>
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+  <span>配图由 OpenAI 图像生成工具绘制</span>
+</footer>
+<dialog id="viewer" aria-labelledby="title">
+  <button id="close" type="button" aria-label="关闭大图" autofocus>×</button>
+  <div id="plate"><img id="art" alt="" title="右键或长按图片可保存"></div>
+  <aside>
+    <div aria-live="polite"><span id="folio"></span><h3 id="title"></h3><span id="sub"></span></div>
+    <p id="note"></p>
+    <div class="links"><a id="chapter" target="_blank" rel="noopener">读相关章节</a><a id="full" target="_blank" rel="noopener">查看原尺寸</a><a id="download" download>保存图片</a></div>
+    <div class="moves"><button id="prev" aria-label="上一幅">←</button><span id="pos"></span><button id="next" aria-label="下一幅">→</button></div>
+  </aside>
+</dialog>
+<script>
+const plates = [
+{"id":1,"name":"林燃","ch":80,"role":"粉白恶魔","caption":"碰一下金色护指，露出两颗虎牙。破穹顶底下，终于等到了这一架。","file":"01-lin-ran.webp","group":"第七区四重奏","tags":"拳套 粉白战裙 格斗 光束拳套","chapter":"第12卷_还剩一个（第75-80章）/第80章_摸到了.md"},
+{"id":2,"name":"王伟","ch":57,"role":"代理队长","caption":"暗紫风衣的金边一丝不乱，钢链垂在脚边。他还腾得出手弹掉袖口的灰。","file":"02-wang-wei.webp","group":"第七区四重奏","tags":"莉莉 指虎长鞭","chapter":"第09卷_可复现的地狱（第51-58章）/第57章_不要加条件.md"},
+{"id":3,"name":"苏小暖","ch":5,"role":"门板巨剑","caption":"一手推眼镜，一手扶着高出自己近半米的巨剑。剑腹里还藏着炮管。","file":"03-su-xiaonuan.webp","group":"第七区四重奏","tags":"银框 平光眼镜 蓝白","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第05章_请按说明书施法.md"},
+{"id":4,"name":"陈朵朵","ch":77,"role":"爱心法杖","caption":"六管炮口朝外，三百斤的杖搁在黑胶垫上。手里那块芒果千层可不能歪。","file":"04-chen-duoduo.webp","group":"第七区四重奏","tags":"双丸子头 爱心魔杖 加特林 六管","chapter":"第12卷_还剩一个（第75-80章）/第77章_海边与新合照.md"},
+{"id":73,"name":"王伟","ch":2,"role":"合一前的本体","caption":"黑框眼镜，宽大印花衫。身后的墙没扛住那一拳，胸口的双马尾毫发无伤。","file":"73-wang-before.webp","group":"第七区四重奏","tags":"合体前 黑框眼镜","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第02章_让拳头飞过去揍你.md"},
+{"id":5,"name":"莉莉","ch":1,"role":"早期战斗形态","caption":"金色螺旋双马尾，暗紫蕾丝裙。五米钢链把便利店前的路封得严严实实。","file":"05-lili.webp","group":"第七区四重奏","tags":"王伟 指虎长鞭","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第01章_终于有正当理由打架了.md"},
+{"id":74,"name":"王伟的妹妹","ch":4,"role":"黑水里的告别","caption":"淡金的裙摆碰出一圈涟漪。她背着手，歪头等哥哥抬眼。","file":"74-little-sister.webp","group":"第七区四重奏","tags":"莉莉 意识空间","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第04章_黑水微澜.md"},
+{"id":25,"name":"周晴","ch":77,"role":"初代第三人","caption":"这回她两手都拎着洗过的脆桃，径直跨进了门槛。","file":"25-zhou-qing.webp","group":"老街与分部","tags":"灰线 初代","chapter":"第12卷_还剩一个（第75-80章）/第77章_海边与新合照.md"},
+{"id":26,"name":"方建国","ch":52,"role":"分部长","caption":"歪领带照旧。三枚红印撕成碎片，老方头一次把腰挺得这么直。","file":"26-fang-jianguo.webp","group":"老街与分部","tags":"老方 征调令","chapter":"第09卷_可复现的地狱（第51-58章）/第52章_征调令.md"},
+{"id":27,"name":"许清","ch":40,"role":"驻场医官","caption":"左右两只急救箱一样高，只有白纱布打的蝴蝶结总是歪的。","file":"27-xu-qing.webp","group":"老街与分部","tags":"许医生 医疗官","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第40章_木乃伊与白手套.md"},
+{"id":28,"name":"梁大海","ch":7,"role":"老梁豚骨拉面","caption":"白毛巾搭在脖子上，热气扑了满脸。那碗面正往你手里送。","file":"28-liang-dahai.webp","group":"老街与分部","tags":"梁叔 拉面店 老板","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第07章_刚才那碗洒了.md"},
+{"id":29,"name":"孙猛","ch":19,"role":"外勤巡逻二队","caption":"玻璃转门转过半圈，他按住肩麦，核对刚走进大堂的那个人。","file":"29-sun-meng.webp","group":"老街与分部","tags":"巡逻队长","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第19章_别回头.md"},
+{"id":70,"name":"拳馆学徒","ch":66,"role":"练了五年的拳","caption":"身后的沙袋还好好的。半吨水泥在脚边裂开，他低头看自己的手。","file":"70-apprentice.webp","group":"老街与分部","tags":"老街拳馆年轻学徒 固定十一级","chapter":"第10卷_金色巨蛋与第三发子弹（第59-66章）/第66章_杀死等级.md"},
+{"id":6,"name":"全城第一名","ch":80,"role":"第一区","caption":"赤脚踩实青石，抬手摸了摸左肩那点灰。嘴角第一次弯了起来。","file":"06-rank-one.webp","group":"穹顶与海港","tags":"第一名 金发 赤足 无名","chapter":"第12卷_还剩一个（第75-80章）/第80章_摸到了.md"},
+{"id":7,"name":"黑甲骑士","ch":63,"role":"第二十九区","caption":"七米重甲低下头，胸口只剩一小团暖光。掌中是红手套，手背上是小禾的灰手印。","file":"07-black-knight.webp","group":"穹顶与海港","tags":"黑甲大人 守护者 红手套 黑骑士","chapter":"第10卷_金色巨蛋与第三发子弹（第59-66章）/第63章_最后一枚灰手印.md"},
+{"id":9,"name":"韩彻","ch":55,"role":"第九区·迷途","caption":"皱西装，冰美式，一只黑袜一只藏蓝袜。揉着腰也得护住这条街。","file":"09-han-che.webp","group":"穹顶与海港","tags":"疲惫大叔 矢量 目标丢失","chapter":"第09卷_可复现的地狱（第51-58章）/第55章_坐了十年的板凳.md"},
+{"id":12,"name":"乔金枝","ch":8,"role":"金花姐姐","caption":"宽金发带压住额发，指尖贴着金箔。追光一到，她就知道镜头在哪儿。","file":"12-qiao-jinzhi.webp","group":"穹顶与海港","tags":"二十七朵金花 第十一区 双胞胎 金玫瑰","chapter":"第02卷_请为我的叉烧而战（第08-12章）/第08章_不让上场就梭哈.md"},
+{"id":13,"name":"乔玉叶","ch":77,"role":"金花妹妹","caption":"取下金色假发，把姐姐的半截发带系在左腕。木梯旁，剪刀手举了起来。","file":"13-qiao-yuye.webp","group":"穹顶与海港","tags":"二十七朵金花 第十一区 双胞胎 金发带","chapter":"第12卷_还剩一个（第75-80章）/第77章_海边与新合照.md"},
+{"id":35,"name":"周大勇","ch":8,"role":"第一排的老赌客","caption":"签字笔叼在嘴里，手里攥着赔率表，照样能把嗓门放到全场最大。","file":"35-zhou-dayong.webp","group":"穹顶与海港","tags":"赌客 黑甲 灯牌","chapter":"第02卷_请为我的叉烧而战（第08-12章）/第08章_不让上场就梭哈.md"},
+{"id":36,"name":"小禾","ch":63,"role":"雨里的小球迷","caption":"鹅黄雨衣沾了泥，小布包里亮着灯。那只黑乎乎的小手努力往高处伸。","file":"36-xiaohe.webp","group":"穹顶与海港","tags":"煤灰 红手套 鹅黄雨衣","chapter":"第10卷_金色巨蛋与第三发子弹（第59-66章）/第63章_最后一枚灰手印.md"},
+{"id":66,"name":"老蔡","ch":58,"role":"灯塔夜班","caption":"手电照向湿石阶，另一只手已经在背后摸门闩。","file":"66-lao-cai.webp","group":"穹顶与海港","tags":"守塔人 老灯塔","chapter":"第09卷_可复现的地狱（第51-58章）/第58章_违令驰援.md"},
+{"id":78,"name":"主馆解说员","ch":39,"role":"解说席","caption":"解说了十一年，头一回见擂台自己上场打人。","file":"78-commentator.webp","group":"穹顶与海港","tags":"主馆主持人","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第39章_把地板掀了.md"},
+{"id":8,"name":"程越","ch":78,"role":"过载","caption":"草莓棒棒糖顶在腮边。电玩城后院，石墨烯绷带的缝里冒起第一股白汽。","file":"08-cheng-yue.webp","group":"都市防卫特勤科","tags":"第八区 泰拳 青梅竹马","chapter":"第12卷_还剩一个（第75-80章）/第78章_二号机，三局两胜.md"},
+{"id":21,"name":"石铁山","ch":58,"role":"一号柜","caption":"花白胡茬，大檐帽往后一推。铁皮柜压得青石板开裂，背柜子的人倒笑得痛快。","file":"21-shi-tieshan.webp","group":"都市防卫特勤科","tags":"储物柜 时间冻结 第八区","chapter":"第09卷_可复现的地狱（第51-58章）/第58章_违令驰援.md"},
+{"id":22,"name":"柳如丝","ch":11,"role":"面条","caption":"长木棍点地，青石化成一圈雪白拉面。她笑起来还记得那半颗后槽牙。","file":"22-liu-rusi.webp","group":"都市防卫特勤科","tags":"面条 拉面 第八区","chapter":"第02卷_请为我的叉烧而战（第08-12章）/第11章_界外十厘米.md"},
+{"id":23,"name":"陆寒锋","ch":11,"role":"背刺","caption":"长风衣随脚步掀开，露出细剑和枪。要防的是他已经走过的那一面。","file":"23-lu-hanfeng.webp","group":"都市防卫特勤科","tags":"背刺 第八区","chapter":"第02卷_请为我的叉烧而战（第08-12章）/第11章_界外十厘米.md"},
+{"id":24,"name":"寇小星","ch":35,"role":"银弹","caption":"齐刘海下的眼睛快合上了。钢珠一颗颗腾起，白皮鞋纹丝不动。","file":"24-kou-xiaoxing.webp","group":"都市防卫特勤科","tags":"爆头 白鞋 第八区","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第35章_好好看着我.md"},
+{"id":14,"name":"陆渊","ch":52,"role":"同行评议","caption":"三枚红印，银灰测绘笔，一道红叉。白袍上连一条多余的褶子都没有。","file":"14-lu-yuan.webp","group":"魔导研究院","tags":"第二区 白袍","chapter":"第09卷_可复现的地狱（第51-58章）/第52章_征调令.md"},
+{"id":15,"name":"岑夏","ch":43,"role":"辅助线","caption":"一手捏着热包子，一手在地砖上拉线。袖口还沾着铅笔灰。","file":"15-cen-xia.webp","group":"魔导研究院","tags":"第二区 白袍","chapter":"第08卷_请勿触碰第三名（第43-50章）/第43章_最贵那张票姓陈.md"},
+{"id":16,"name":"沈砚","ch":53,"role":"对照组","caption":"深青半披风只压住一边肩膀，两枚坠牌悬在盾沿。","file":"16-shen-yan.webp","group":"魔导研究院","tags":"第二区 白袍","chapter":"第09卷_可复现的地狱（第51-58章）/第53章_第七区拒签.md"},
+{"id":17,"name":"萧明珩","ch":41,"role":"君王礼距","caption":"黑檀礼杖点地。摘下白手套，才肯行这个平辈礼。","file":"17-xiao-mingheng.webp","group":"王冕仪仗","tags":"公爵世子 第三区","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第41章_旱冰鞋闯宫廷舞.md"},
+{"id":18,"name":"楚天曜","ch":48,"role":"零损清算","caption":"硬领竖得笔挺。他低头检查外骨护臂，口袋里露出半枚红指印。","file":"18-chu-tianyao.webp","group":"王冕仪仗","tags":"楚氏 第三区","chapter":"第08卷_请勿触碰第三名（第43-50章）/第48章_凭本能打穿账本.md"},
+{"id":19,"name":"裴清晏","ch":41,"role":"舞步训诫","caption":"酒红骑装，象牙柄马鞭。靴跟落在菱格上，下一拍该换颜色了。","file":"19-pei-qingyan.webp","group":"王冕仪仗","tags":"侯爵 舞步训诫 第三区","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第41章_旱冰鞋闯宫廷舞.md"},
+{"id":20,"name":"容景辞","ch":47,"role":"资产估价","caption":"单片眼镜的金链垂向袖珍算盘。一枚金币出手，空中多了几格蜂窝。","file":"20-rong-jingci.webp","group":"王冕仪仗","tags":"金融门阀 资产估价与抵押壁垒 第三区","chapter":"第08卷_请勿触碰第三名（第43-50章）/第47章_买下你的右腿.md"},
+{"id":37,"name":"调音师","ch":38,"role":"分贝滞留","caption":"银灰背头，紫丝绒燕尾服。一根手指让全场安静，身边的音叉还在响。","file":"37-tuner.webp","group":"霓虹声景与重装行动科","tags":"第十六区 霓虹声景剧团","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第38章_请保持剧场安静.md"},
+{"id":38,"name":"舞美师","ch":38,"role":"干冰幕布","caption":"背后两只冷雾罐，腕间两道白气。她回头看了一眼雾里的人影。","file":"38-scenographer.webp","group":"霓虹声景与重装行动科","tags":"第十六区 霓虹声景剧团","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第38章_请保持剧场安静.md"},
+{"id":39,"name":"提线手","ch":38,"role":"静音绊索","caption":"两手空空。等那几线光在指间闪过，脚踝早被量好了。","file":"39-puppeteer.webp","group":"霓虹声景与重装行动科","tags":"第十六区 霓虹声景剧团","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第38章_请保持剧场安静.md"},
+{"id":40,"name":"秦岳","ch":39,"role":"惯性锁桩","caption":"旧疤竖在方脸上，重盾竖在青石上。连人带盾像一根打进地里的桩。","file":"40-qin-yue.webp","group":"霓虹声景与重装行动科","tags":"第十八区 重装行动科","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第39章_把地板掀了.md"},
+{"id":41,"name":"雷悍","ch":39,"role":"震荡重锤","caption":"破门撞锤快赶上人高，锤面三道橙槽一起亮了。","file":"41-lei-han.webp","group":"霓虹声景与重装行动科","tags":"第十八区 重装行动科","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第39章_把地板掀了.md"},
+{"id":42,"name":"谭铮","ch":39,"role":"铆钉地桩","caption":"短柄锤还没落下，腰间两排铆钉先闪起暗蓝的电。","file":"42-tan-zheng.webp","group":"霓虹声景与重装行动科","tags":"第十八区 重装行动科","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第39章_把地板掀了.md"},
+{"id":43,"name":"孟隼","ch":39,"role":"高频滞压弩","caption":"左臂托弩，箭头全是钝的。他在等对面露出半秒的空当。","file":"43-meng-sun.webp","group":"霓虹声景与重装行动科","tags":"第十八区 重装行动科","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第39章_把地板掀了.md"},
+{"id":77,"name":"速攻队长","ch":40,"role":"第二十二区","caption":"瘦高个儿绕了半圈，眼前还是那块冷钢门板。","file":"77-sprinter.webp","group":"霓虹声景与重装行动科","tags":"速攻小队","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第40章_木乃伊与白手套.md"},
+{"id":44,"name":"宋小芸","ch":1,"role":"替林燃看包","caption":"自己的练习册还散在地上，怀里又接住了一个书包。","file":"44-song-xiaoyun.webp","group":"放学路上与废仓","tags":"同班朋友","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第01章_终于有正当理由打架了.md"},
+{"id":46,"name":"林燃的妈妈","ch":31,"role":"早饭","caption":"平底锅里两颗太阳蛋，手边一杯热牛奶。桌子底下那张数学卷子也没躲过去。","file":"46-lin-mother.webp","group":"放学路上与废仓","tags":"林母 林燃父母","chapter":"第06卷_烧不着衣角的火（第28-33章）/第31章_轮到我上秤了.md"},
+{"id":47,"name":"林燃的爸爸","ch":1,"role":"家里的手柄","caption":"客厅窗边，手柄又坏了一根摇杆。抽屉里还有好几只。","file":"47-lin-father.webp","group":"放学路上与废仓","tags":"林父 林燃父母","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第01章_终于有正当理由打架了.md"},
+{"id":45,"name":"郑子轩","ch":7,"role":"觉醒亢奋","caption":"利落的休闲夹克，校草似的一张脸。站在布帘外，拳头越捏越紧。","file":"45-zheng-zixuan.webp","group":"放学路上与废仓","tags":"校草","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第07章_刚才那碗洒了.md"},
+{"id":75,"name":"不死怪物","ch":6,"role":"地下商业广场","caption":"锈锯刃一节节咬合成鞭，骨刺的影子爬上停住的扶梯。","file":"75-undying.webp","group":"放学路上与废仓","tags":"","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第06章_防爆门后.md"},
+{"id":33,"name":"周成","ch":16,"role":"水镜","caption":"油头男人把手指探进仓库的浅水，涟漪里却浮起一顶黑盔。","file":"33-zhou-cheng.webp","group":"放学路上与废仓","tags":"假黑甲","chapter":"第03卷_海雨落满黑铁肩（第13-16章）/第16章_甲缝白霜.md"},
+{"id":48,"name":"森林公园保安","ch":14,"role":"夜班巡逻","caption":"松针湿透了。普通手电一照，冷雾里空出一块。","file":"48-park-guard.webp","group":"放学路上与废仓","tags":"夜班保安","chapter":"第03卷_海雨落满黑铁肩（第13-16章）/第14章_废仓冷雾.md"},
+{"id":49,"name":"冯老六","ch":15,"role":"茶馆情报贩子","caption":"一脚踩住摇晃的桌腿，熏黄的手指抹过旧剪报。","file":"49-feng-laoliu.webp","group":"放学路上与废仓","tags":"情报贩子","chapter":"第03卷_海雨落满黑铁肩（第13-16章）/第15章_熄灯后的沙发.md"},
+{"id":30,"name":"顾言","ch":17,"role":"星探","caption":"喷泉边递出来的黑色烫金名片，连鞠躬的角度都挑不出错。","file":"30-gu-yan.webp","group":"白山茶与红舞鞋","tags":"顾小满的哥哥 盛辉传媒 绝对戏份","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第17章_黑色烫金名片.md"},
+{"id":31,"name":"顾小满","ch":22,"role":"白山茶温室","caption":"白毯上铺着旧剧本。她把铅笔用到只剩一小截，还在记每个人的真名。","file":"31-gu-xiaoman.webp","group":"白山茶与红舞鞋","tags":"轮椅少女 红舞鞋 星探的妹妹","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第22章_消毒水味的温室.md"},
+{"id":34,"name":"陈默","ch":22,"role":"最后一幕","caption":"荆棘玫瑰别在心口，骑士单膝跪地。再往前伸三厘米，就要握上那只手了。","file":"34-chen-mo.webp","group":"白山茶与红舞鞋","tags":"第四区 骑士","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第22章_消毒水味的温室.md"},
+{"id":50,"name":"刘盛辉","ch":20,"role":"盛辉老板","caption":"谢了顶的老板捂着一面化妆镜。镜子翻过来，刚好挡住自己的腹眼。","file":"50-liu-shenghui.webp","group":"白山茶与红舞鞋","tags":"盛辉传媒 胖老板","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第20章_闭眼打全场.md"},
+{"id":79,"name":"女剪辑师","ch":19,"role":"二楼的电话","caption":"她还握着手机。听筒另一头的人，很快就只剩一声声喂。","file":"79-video-editor.webp","group":"白山茶与红舞鞋","tags":"","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第19章_别回头.md"},
+{"id":72,"name":"三楼一床的男生","ch":23,"role":"记起名字的人","caption":"硬纸壳还在床头。这回他没看那张纸，自己拨通了家里的电话。","file":"72-first-bed.webp","group":"白山茶与红舞鞋","tags":"中心医院 病患","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第23章_白山茶谢幕.md"},
+{"id":80,"name":"男白领","ch":17,"role":"喷泉广场·第一位","caption":"把公文包往膝间一夹，腾出两只手接那张名片。","file":"80-office-actor.webp","group":"白山茶与红舞鞋","tags":"","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第17章_黑色烫金名片.md"},
+{"id":81,"name":"女大学生","ch":17,"role":"喷泉广场·第二位","caption":"降噪耳机还没摘下来。她把刚接到的名片紧紧按在心口。","file":"81-student-actor.webp","group":"白山茶与红舞鞋","tags":"","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第17章_黑色烫金名片.md"},
+{"id":82,"name":"男模","ch":17,"role":"喷泉广场·第三位","caption":"模特卡里多了一张黑色名片。他刚才还在摇头。","file":"82-model-actor.webp","group":"白山茶与红舞鞋","tags":"","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第17章_黑色烫金名片.md"},
+{"id":83,"name":"女白领","ch":17,"role":"喷泉广场·第四位","caption":"高跟鞋已经绕到喷泉另一头，脚步还是停了下来。","file":"83-office-actress.webp","group":"白山茶与红舞鞋","tags":"","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第17章_黑色烫金名片.md"},
+{"id":10,"name":"沈安","ch":72,"role":"破梦少年","caption":"重镣之间只有一截短链。他往前推了半寸，甜雾里就有了海风。","file":"10-shen-an.webp","group":"夏夜与魂火","tags":"入梦者 囚犯","chapter":"第11卷_第三十区的假太阳（第67-74章）/第72章_美梦专家的最后一课.md"},
+{"id":51,"name":"赵坤","ch":24,"role":"第八个梦","caption":"黄毛少年拿筷子敲了敲碗沿。夜宵摊的风扇还在转。","file":"51-zhao-kun.webp","group":"夏夜与魂火","tags":"","chapter":"第05卷_不愿醒来的夏夜（第24-27章）/第24章_四米外的浅笑.md"},
+{"id":52,"name":"李浩","ch":25,"role":"第九个目标","caption":"球衣晃上三楼。再过几个钟头，一声响指会把他从床上吓下来。","file":"52-li-hao.webp","group":"夏夜与魂火","tags":"","chapter":"第05卷_不愿醒来的夏夜（第24-27章）/第25章_两点四十一分的响指.md"},
+{"id":53,"name":"楚天阔","ch":26,"role":"去年冬天","caption":"护栏断了，车头瘪了。他站在车旁，抬手掸了掸袖口。","file":"53-chu-tiankuo.webp","group":"夏夜与魂火","tags":"楚氏","chapter":"第05卷_不愿醒来的夏夜（第24-27章）/第26章_只买面包的黑卡.md"},
+{"id":32,"name":"郭正明","ch":30,"role":"十字火刑","caption":"木十字架扛在肩头。灰红魂火漫过来，他还在扣夹克最上头那颗扣子。","file":"32-guo-zhengming.webp","group":"夏夜与魂火","tags":"净罪魂火 天平","chapter":"第06卷_烧不着衣角的火（第28-33章）/第30章_下沉一毫米.md"},
+{"id":59,"name":"马小三","ch":29,"role":"后街小马","caption":"认出了拉面店的布帘，他抬起手，只来得及喊一声叔。","file":"59-ma-xiaosan.webp","group":"夏夜与魂火","tags":"小马","chapter":"第06卷_烧不着衣角的火（第28-33章）/第29章_布帘外的青石板.md"},
+{"id":84,"name":"新岸护士","ch":30,"role":"铁门外的求救","caption":"她跑出了疗养院的大门，还在回头看院子里。","file":"84-nurse.webp","group":"夏夜与魂火","tags":"疗养院 医护","chapter":"第06卷_烧不着衣角的火（第28-33章）/第30章_下沉一毫米.md"},
+{"id":54,"name":"高大壮","ch":28,"role":"弹簧壳","caption":"荧光黄运动服，两袋金条。他挺起胸口，脚底的地砖先裂了。","file":"54-gao-dazhuang.webp","group":"怪潮五犯","tags":"","chapter":"第06卷_烧不着衣角的火（第28-33章）/第28章_满大街的免费沙包.md"},
+{"id":55,"name":"钱滚","ch":28,"role":"滑油域","caption":"矮胖子抱稳了电池箱。脚底那层油连他自己也不肯放过。","file":"55-qian-gun.webp","group":"怪潮五犯","tags":"","chapter":"第06卷_烧不着衣角的火（第28-33章）/第28章_满大街的免费沙包.md"},
+{"id":56,"name":"严啸","ch":28,"role":"声波狂魔","caption":"铁皮喇叭朝外，隔音泡朝里。三秒钟够他听清自己的嗓门。","file":"56-yan-xiao.webp","group":"怪潮五犯","tags":"声波狂魔","chapter":"第06卷_烧不着衣角的火（第28-33章）/第28章_满大街的免费沙包.md"},
+{"id":57,"name":"丁铁","ch":28,"role":"磁力废铁侠","caption":"锅盖贴在胸前，头顶扣着锅。后巷能吸起来的东西都快到齐了。","file":"57-ding-tie.webp","group":"怪潮五犯","tags":"","chapter":"第06卷_烧不着衣角的火（第28-33章）/第28章_满大街的免费沙包.md"},
+{"id":58,"name":"鲁刚","ch":29,"role":"强力黏胶","caption":"五金巷口，机油抹了满身，手指还牵着几道甩不掉的黄胶。","file":"58-lu-gang.webp","group":"怪潮五犯","tags":"强力黏胶男","chapter":"第06卷_烧不着衣角的火（第28-33章）/第29章_布帘外的青石板.md"},
+{"id":60,"name":"魏知行","ch":75,"role":"常务理事","caption":"半年熬白一圈头发，终于能亲手递出带蓝章的解密附页。","file":"60-wei-zhixing.webp","group":"白楼与地底","tags":"议会 第一名 魏理事","chapter":"第12卷_还剩一个（第75-80章）/第75章_拆掉旧机器.md"},
+{"id":64,"name":"胡师傅","ch":43,"role":"维修台","caption":"酒瓶底厚的放大镜，手上一把游标卡尺。要修的毛病偏偏不在拳套上。","file":"64-master-hu.webp","group":"白楼与地底","tags":"维修师","chapter":"第08卷_请勿触碰第三名（第43-50章）/第43章_最贵那张票姓陈.md"},
+{"id":62,"name":"吴秉文","ch":45,"role":"归星院二〇四室","caption":"白纱布裹住双眼，病号服空荡荡的。他只想闭上眼睡一整觉。","file":"62-wu-bingwen.webp","group":"白楼与地底","tags":"视觉神经光灼","chapter":"第08卷_请勿触碰第三名（第43-50章）/第45章_归星院的静音病房.md"},
+{"id":76,"name":"评估医生","ch":45,"role":"归星院的纸巾","caption":"笑容很温和，递来的纸巾也很软。后面那一柜评估表还得照样填。","file":"76-assessor.webp","group":"白楼与地底","tags":"","chapter":"第08卷_请勿触碰第三名（第43-50章）/第45章_归星院的静音病房.md"},
+{"id":61,"name":"姚明远","ch":75,"role":"最后一班夜班","caption":"红闸扳到底。保温杯露出一大片不锈钢，茶还温着。","file":"61-yao-mingyuan.webp","group":"白楼与地底","tags":"老技术员 地底五百米 保温杯 枸杞","chapter":"第12卷_还剩一个（第75-80章）/第75章_拆掉旧机器.md"},
+{"id":65,"name":"徐明","ch":51,"role":"先遣甲队","caption":"胸甲上只有一道利落的斜切口。他认得那是自己的风刃。","file":"65-xu-ming.webp","group":"白楼与地底","tags":"甲队队长","chapter":"第09卷_可复现的地狱（第51-58章）/第51章_逃出炉心的东西.md"},
+{"id":63,"name":"赵工","ch":64,"role":"总控值班员","caption":"屋顶风太大，工牌甩到身后。便携终端上那一行红光还在。","file":"63-zhao-gong.webp","group":"白楼与地底","tags":"第一区 值班员","chapter":"第10卷_金色巨蛋与第三发子弹（第59-66章）/第64章_奇点崩塌.md"},
+{"id":71,"name":"原初迭代怪","ch":62,"role":"A-03","caption":"没有眼睛，只有一道歪着上挑的缝。右手学会了辅助线，左手学会了风刃。","file":"71-a03.webp","group":"白楼与地底","tags":"A03 炉心","chapter":"第10卷_金色巨蛋与第三发子弹（第59-66章）/第62章_碎甲.md"},
+{"id":94,"name":"白露","ch":69,"role":"假太阳下","caption":"浅米开衫，旧帆布包。那张摔裂的工牌恰好停在雪白的鞋尖旁。","file":"94-bai-lu-island.webp","group":"晴港镇","tags":"保育岛","chapter":"第11卷_第三十区的假太阳（第67-74章）/第69章_穿帮的一万种方式.md"},
+{"id":11,"name":"白露","ch":75,"role":"晴风小面包房","caption":"脸上蹭了面粉，牛角包稍微烤过了头。她笑着把纸袋往前递。","file":"11-bai-lu.webp","group":"晴港镇","tags":"百级 面包师","chapter":"第12卷_还剩一个（第75-80章）/第75章_拆掉旧机器.md"},
+{"id":67,"name":"江屿","ch":69,"role":"编号14092","caption":"一手端着温牛奶，一手按住耳麦。邻家少年的笑容突然消失了。","file":"67-jiang-yu.webp","group":"晴港镇","tags":"保育演员 邻居","chapter":"第11卷_第三十区的假太阳（第67-74章）/第69章_穿帮的一万种方式.md"},
+{"id":68,"name":"霍铮","ch":70,"role":"脱锁劫匪","caption":"暗红爆纹爬上两条胳膊，脚下的假水果摊先遭了殃。","file":"68-huo-zheng.webp","group":"晴港镇","tags":"头目","chapter":"第11卷_第三十区的假太阳（第67-74章）/第70章_一枪打死的数字.md"},
+{"id":69,"name":"杜衡","ch":73,"role":"特别督察","caption":"铁灰制服，腰间震荡器。他的目光始终追着那只黑箱。","file":"69-du-heng.webp","group":"晴港镇","tags":"特别督察","chapter":"第11卷_第三十区的假太阳（第67-74章）/第73章_踢飞第四发子弹.md"},
+{"id":85,"name":"林燃","ch":1,"role":"巴洛克宫廷大蓬裙","caption":"提一下外裙，整条巷子就只剩一朵粉牡丹。","file":"85-lin-baroque.webp","group":"林燃的衣橱","tags":"脱手外裙","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第01章_终于有正当理由打架了.md"},
+{"id":86,"name":"林燃","ch":2,"role":"透明雨衣与绝缘靴","caption":"塑料雨衣下还能看清蝴蝶结。黄色厚底雨靴踩进带电的汽水洼。","file":"86-lin-rain.webp","group":"林燃的衣橱","tags":"黄雨靴","chapter":"第01卷_蓬蓬裙正当防卫（第01-07章）/第02章_让拳头飞过去揍你.md"},
+{"id":87,"name":"林燃","ch":20,"role":"蒙眼带与缎带","caption":"把眼前的光遮严，剩下的交给耳朵和韩彻的报点。","file":"87-lin-blindfold.webp","group":"林燃的衣橱","tags":"眼罩 盲打","chapter":"第04卷_追光下的红舞鞋（第17-23章）/第20章_闭眼打全场.md"},
+{"id":88,"name":"林燃","ch":28,"role":"钢钉登山靴","caption":"一脚踩穿油膜，鞋底的钉子终于咬住了柏油路。","file":"88-lin-spikes.webp","group":"林燃的衣橱","tags":"防滑","chapter":"第06卷_烧不着衣角的火（第28-33章）/第28章_满大街的免费沙包.md"},
+{"id":89,"name":"林燃","ch":29,"role":"漆皮雨披","caption":"黄胶顺着镜面似的粉白斗篷往下淌，连个污点都留不住。","file":"89-lin-slick.webp","group":"林燃的衣橱","tags":"雨衣 反光","chapter":"第06卷_烧不着衣角的火（第28-33章）/第29章_布帘外的青石板.md"},
+{"id":90,"name":"林燃","ch":36,"role":"镜面亮片斗篷","caption":"拎起一角，让一束光在半空多拐几道弯。","file":"90-lin-mirrors.webp","group":"林燃的衣橱","tags":"镜面斗篷","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第36章_霸体红条.md"},
+{"id":91,"name":"林燃","ch":38,"role":"绯红羽绒斗篷","caption":"白耳罩，厚围巾，罩一大团绯红。干冰雾里就等对方认错人。","file":"91-lin-winter.webp","group":"林燃的衣橱","tags":"大耳罩 围巾","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第38章_请保持剧场安静.md"},
+{"id":92,"name":"林燃","ch":41,"role":"双排四轮旱冰鞋","caption":"雪纺长巾飞过黑白菱格。脚下只滑不迈，一拍也没踩错。","file":"92-lin-skates.webp","group":"林燃的衣橱","tags":"轮滑 滑冰 旱冰鞋","chapter":"第07卷_向明天赊一记重拳（第34-42章）/第41章_旱冰鞋闯宫廷舞.md"},
+{"id":93,"name":"林燃","ch":78,"role":"电玩城私服","caption":"深蓝外套，冰柠檬水。二号机前的位子又有人坐了。","file":"93-lin-arcade.webp","group":"林燃的衣橱","tags":"日常","chapter":"第12卷_还剩一个（第75-80章）/第78章_二号机，三局两胜.md"}
+]
+const $ = id => document.getElementById(id)
+const album = $('album'), search = $('search'), group = $('group'), viewer = $('viewer')
+const groups = [...new Set(plates.map(item => item.group))]
+const pad = n => String(n).padStart(2, '0')
+const normalize = s => s.toLowerCase().replace(/[\s·_-]/gu, '')
+let visible = [], current = 0
+for (const label of groups) group.add(new Option(label, label))
+
+function draw() {
+  const terms = search.value.trim().toLowerCase().split(/\s+/).map(normalize)
+  const query = normalize(search.value.trim())
+  const person = plates.find(item => normalize(item.name) === query)
+  const page = document.createDocumentFragment()
+  visible = []
+  for (const [index, label] of groups.entries()) {
+    if (group.value && label !== group.value) continue
+    const section = document.createElement('section')
+    const heading = document.createElement('h2')
+    const order = document.createElement('i')
+    order.textContent = pad(index + 1)
+    heading.append(order, label)
+    const grid = document.createElement('div')
+    grid.className = 'grid'
+    for (const item of plates) {
+      if (item.group !== label) continue
+      const {name, role, caption, file, ch, tags} = item
+      const key = normalize([label, name, role, caption, tags, file.slice(3,-5), '第'+pad(ch)+'章', '第'+ch+'章'].join(' '))
+      const samePerson = person && (name === person.name || (person.name === '王伟' && name === '莉莉'))
+      const chapterTitle = normalize(item.chapter.split('_').pop().slice(0,-3))
+      if (person ? !samePerson : query !== chapterTitle && !terms.every(term => key.includes(term))) continue
+      const n = visible.push(item) - 1
+      const card = document.createElement('button')
+      card.className = 'card'
+      card.setAttribute('aria-label',name+' · '+role+'，查看大图')
+      const img = document.createElement('img')
+      img.alt = caption
+      img.width = 360
+      img.height = 540
+      img.loading = n < 8 ? 'eager' : 'lazy'
+      img.src = '预览/'+file
+      const title = document.createElement('span')
+      title.className = 'name'
+      title.textContent = name
+      const legend = document.createElement('span')
+      legend.className = 'role'
+      legend.textContent = role+' · 第'+pad(ch)+'章'
+      card.append(img,title,legend)
+      card.addEventListener('click', () => show(n))
+      grid.append(card)
+    }
+    if (grid.childElementCount) {
+      section.append(heading,grid)
+      page.append(section)
+    }
+  }
+  album.replaceChildren(page)
+  $('count').textContent = visible.length+' / '+plates.length+' 幅'
+  $('empty').hidden = visible.length > 0
+  window.scrollTo(0,0)
+}
+
+function show(n) {
+  if (!visible.length) return
+  current = (n + visible.length) % visible.length
+  const item = visible[current]
+  const src = '图/'+item.file
+  $('art').src = src
+  $('art').alt = item.name+'，'+item.caption
+  $('full').href = $('download').href = src
+  $('download').hidden = location.protocol === 'file:'
+  $('download').download = item.name+'·'+item.role+'.webp'
+  $('chapter').href = 'https://github.com/gamesplayer0813/district-29-rhapsody/blob/main/02_正文/'+item.chapter
+  $('folio').textContent = item.group+'  /  第'+pad(item.ch)+'章'
+  $('title').textContent = item.name
+  $('sub').textContent = item.role
+  $('note').textContent = item.caption
+  $('pos').textContent = pad(current+1)+' / '+pad(visible.length)
+  $('prev').disabled = $('next').disabled = visible.length < 2
+  viewer.querySelector('aside').scrollTop = 0
+  if (!viewer.open) viewer.showModal()
+}
+search.addEventListener('input',draw)
+group.addEventListener('change',draw)
+$('reset').onclick = () => {
+  group.value = search.value = ''
+  draw()
+}
+$('close').onclick = () => viewer.close()
+$('prev').onclick = () => show(current-1)
+$('next').onclick = () => show(current+1)
+viewer.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault()
+    show(current+(e.key === 'ArrowRight' ? 1 : -1))
+  }
+})
+let start
+$('plate').addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null }, {passive:true})
+$('plate').addEventListener('touchend', e => {
+  if (!start || e.touches.length) return
+  const dx = e.changedTouches[0].clientX-start.clientX
+  const dy = e.changedTouches[0].clientY-start.clientY
+  if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) show(current+(dx<0?1:-1))
+  start = null
+}, {passive:true})
+draw()
+</script>
+</html>
