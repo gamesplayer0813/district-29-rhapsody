@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二十九区魔法少女狂想曲 · 动画分镜台</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#121415;--paper:#222527;--ink:#f8f5ef;--dim:#acb3b5;--rule:#3c4042;--c:#ff957e}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{border:0;padding:0;background:none;text-align:left}button:hover,a:hover{color:var(--c)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+h1,h2,h3,p{margin:0}h1{font-size:18px;letter-spacing:.06em}small,.muted{color:var(--dim);font-size:13px}
+main{width:min(1490px,96%);margin:auto;padding:18px 16px}header,.line,.tools,.brand,.transport,.time,.title,.foot{display:flex;align-items:center;gap:14px}
+header,.line,.foot{justify-content:space-between}header{padding-bottom:17px}.mark{background:var(--c);color:#111;padding:2px 10px;font:bold italic 26px Georgia;transform:skew(-8deg)}.num,time{font:13px "Cascadia Mono",Consolas,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tools{font-size:13px;color:#d8d8d3}.tools a{border-bottom:1px solid var(--rule)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+nav button{border-top:3px solid transparent;background:var(--paper);display:flex;align-items:center;padding:13px 18px;gap:14px}
+nav button.active{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 9%,#181b1d)}nav button b{font:bold 17px Consolas,monospace;color:var(--tc)}
+nav button time{margin-left:auto;color:var(--dim)}
+.hero{padding:22px 0 17px}.hero h2{font-size:clamp(23px,2vw,33px);font-family:"Yu Mincho","SimSun",serif;letter-spacing:.04em}.hero p{color:#c3c6c6;margin-top:5px}.pill{font-size:12px;padding:3px 9px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:2px}
+.transport{padding:10px 14px 8px;background:#1c1f20;border:1px solid #36393a;gap:18px}
+.play{background:var(--c);color:#171719;width:42px;height:42px;border-radius:100%;text-align:center;flex-shrink:0;font-size:18px}.play:hover,.primary:hover{color:#000;filter:brightness(1.1)}
+#now{font-size:17px;min-width:78px;display:block}#wave{position:relative;flex:1;height:57px;cursor:pointer;min-width:20px}
+canvas,input[type=range]{width:100%;height:100%;position:absolute;inset:0;margin:0}input[type=range]{opacity:0;cursor:pointer}#wave:focus-within{outline:1px solid var(--c)}#loop[aria-pressed=true]{color:var(--c)}
+.below{display:flex;justify-content:space-between;gap:14px;margin:9px 0 18px;color:var(--dim);font-size:13px}
+#cue{color:var(--c)}
+.desk{display:grid;grid-template-columns:265px 1fr;gap:18px}
+aside,article{border:1px solid var(--rule);min-width:0;background:#191c1d}
+aside{align-self:start}.caption{padding:13px 15px;font-weight:600;border-bottom:1px solid var(--rule)}
+#clips{max-height:clamp(400px,53vh,670px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.clip{width:100%;display:grid;grid-template-columns:31px 1fr;gap:8px;text-align:left;padding:12px 11px;border-left:3px solid transparent;border-bottom:1px solid #2b2f30}
+.clip b{font-size:14px;font-weight:500}.clip .ordinal{padding-top:4px;color:#999}.clip time{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.clip.active,.shot.active{color:var(--c);border-left-color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}.clip.active .ordinal{color:var(--c)}
+article{padding:18px 20px 20px}.focus{padding-bottom:15px}.focus h3{font-size:21px}.focus .num{color:var(--c)}.primary{font-weight:650;background:var(--c);color:#151719;border-radius:4px;padding:10px 16px;white-space:nowrap}.strip{display:grid;grid-template-columns:minmax(200px,36%) 1fr;gap:21px}
+#refs{display:grid;gap:10px;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr))}.ref{display:block;position:relative;background:#222527}.ref:only-child{grid-column:1/-1;max-width:240px;margin:auto;width:100%}.ref img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain}
+.ref span{position:absolute;display:block;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:13px;line-height:1.35;background:linear-gradient(transparent,#151515ed)}
+.ref span b{font:12px Consolas,monospace;color:var(--c);display:block}
+.ref:hover{outline:2px solid var(--c)}.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:9px}
+.shot{display:grid;grid-template-columns:67px 1fr;align-items:baseline;gap:8px;padding:11px 10px;border-top:1px solid var(--rule);border-left:3px solid transparent;width:100%;font-size:15px}
+.shot time{white-space:nowrap;color:var(--dim)}.shot.active time{color:inherit}.note{font-size:13px;margin:10px 0;border-left:2px solid var(--c);padding:6px 10px;color:#d0d1cd}
+details{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:500;font-size:14px}summary:hover{color:var(--c)}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;font:14px/1.65 Consolas,monospace;background:#111415;border:1px solid var(--rule);user-select:all}
+.foot{font-size:13px;color:var(--dim);padding:14px 0}.foot a,.accent{color:var(--c)}
+dialog{background:#1c2021;color:var(--ink);max-width:min(630px,96vw);border:1px solid var(--rule);padding:24px}dialog::backdrop{background:#08090abc}li{margin:.7em 0}dialog button{font-size:18px}dialog a{color:var(--c)}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 24px;background:#fff7ec;color:#111;border-radius:4px;font-size:14px;z-index:30;box-shadow:0 5px 20px #0008}
+[hidden]{display:none!important}
+@media(max-width:1100px){main{width:100%}.desk{grid-template-columns:215px 1fr;gap:10px}.strip{gap:14px}.transport{gap:10px}.hero p{font-size:14px}nav button{padding:12px;gap:8px}article{padding:15px}.clip{padding:10px}.shot{font-size:14px;grid-template-columns:54px 1fr}.brand small{display:none}}
+@media(max-width:840px){.desk{display:flex;flex-direction:column}aside{width:100%}.caption{display:none}#clips{display:flex;overflow-x:auto}.clip{min-width:170px;width:auto;grid-template-columns:21px 1fr}.below span:nth-child(2),nav button time,.ref small,.tools a:nth-child(2){display:none}.ref:only-child{max-width:210px}.strip{grid-template-columns:33% auto}.hero .muted{display:none}}
+@media(max-width:650px){main{padding:12px}h1{font-size:15px}.tools a,.hero .pill,.foot span:last-child,.step,.transport #prev,.transport #next{display:none}nav{grid-template-columns:1fr 1fr}nav button{padding:9px;justify-content:space-between;font-size:13px}.hero{padding:13px 0}.transport{padding:8px}.transport .num,#loop{font-size:12px}#now{min-width:63px;font-size:14px}.below{margin-bottom:10px}.strip{display:block}.focus h3{font-size:17px}#refs{display:flex;overflow:auto;margin-bottom:13px}.ref,.ref:only-child{width:101px;margin:0;flex-shrink:0}.ref span{font-size:12px}.primary{font-size:13px;padding:8px}.shot{padding:9px 4px}.foot{flex-wrap:wrap}.transport{gap:8px}.play{width:35px;height:35px}.line{gap:7px}.hero h2{font-size:21px}#cue{font-size:12px}.focus small{font-size:11px}}
+.refbox{min-width:0}.refbox:only-child{grid-column:1/-1;width:min(100%,235px);margin:auto}.refbox>a:last-child{display:block;color:var(--dim);font:12px/1.9 Consolas,monospace;overflow-wrap:anywhere}.refbox>a:last-child:hover{color:var(--c)}
+.ref span{background:linear-gradient(transparent,#0b0d0de8 62%);padding-top:28px}.ref span b{font-size:13px;font-weight:600}
+#captionfiles a{margin-right:16px;color:var(--c);font-size:13px}#captionfiles{margin:8px 0}
+@media(max-width:650px){.refbox,.refbox:only-child{width:101px;margin:0;flex-shrink:0}.ref span{padding-left:6px}.ref span b{font-size:11px}.refbox>a:last-child{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><strong class="mark">29</strong><h1>二十九区魔法少女狂想曲</h1><small>初版文字分镜台</small></div><div class="tools"><a id="md" target="_blank">分镜脚本 ↗</a><a id="srt" download>下载剪辑标记</a><button id="how">使用说明 ＋</button></div></header>
+<nav id="tracks" aria-label="选择音乐"></nav>
+<section class="hero"><div class="line"><div class="title"><h2 id="title"></h2><span class="pill" id="genre"></span></div><span class="muted" id="stats"></span></div><p id="desc"></p></section>
+<audio id="music" preload="metadata"></audio>
+<div class="transport">
+<button id="play" class="play" aria-label="播放或暂停">▶</button>
+<div><span class="num" id="now">00:00</span><time id="length" class="muted"></time></div>
+<div id="wave"><canvas id="shape"></canvas><input id="scrub" type="range" min="0" step=".01" value="0" aria-label="曲目进度"></div>
+<button id="prev" title="上一段" aria-label="上一段">❮</button><button id="next" title="下一段" aria-label="下一段">❯</button>
+<button id="loop" aria-pressed="false" title="循环当前生成段">⟳ 循环本段</button>
+</div>
+<div class="below"><span id="cue"></span><span>空格 播放或暂停　·　← → 逐镜定位　·　波形上的短线标出分段</span></div>
+<div class="desk">
+<aside><div class="line caption">生成段落 <small id="count"></small></div><div id="clips"></div></aside>
+<article>
+<div class="line focus">
+<div><div class="num" id="clipcode"></div><h3 id="clipname"></h3><small id="range"></small></div><button class="primary" id="copy">复制本段提示词</button>
+</div>
+<div class="strip">
+<div><div class="legend"><span>参考图 · 依序添加</span><span>点图看原图 ↗</span></div><div id="refs"></div></div>
+<div><div class="legend"><span>镜头表 · 点击定位</span><span>原曲时间</span></div><div id="shots"></div>
+<div class="note" id="post"></div>
+<div id="captionfiles" hidden><a href="剪辑标记/BGM01-画内字-中文.srt" download>画内字 · 中文 ↓</a><a href="剪辑标记/BGM01-画内字-日文.srt" download>画内字 · 日文 ↓</a></div>
+<details id="drawer"><summary>展开 Kling 4.5 英文提示词</summary><pre id="prompt"></pre></details>
+</div>
+</div>
+<div class="note" id="detail"></div>
+</article>
+</div>
+<div class="foot"><span><a id="txt" download>本段 TXT ↓</a>　·　<a id="song">原曲 MP3 ↗</a>　·　<a id="srt2" download>本曲 SRT ↓</a></span><span>16:9　/　Reference　/　Precision　·　初版文字分镜，含全书剧透</span></div>
+</main>
+<dialog id="help"><div class="line"><h3>从原曲到分镜</h3><button id="close" aria-label="关闭">✕</button></div>
+<ol><li>先听原曲。点击段落或镜头可以跳转，打开「循环本段」能反复听同一段。左侧是整支 MV 的时间，英文提示词每段从零计时。</li>
+<li>打开 Higgsfield 的 Kling 4.5 Preview，选择 Reference 和 Precision，画幅 16:9。按本段图号上传「01_设定与资料 / 人物画册 / 图」文件夹中的原图，在输入框检查 @image1 等标记已关联正确图片。人物立绘只用作造型参考。</li>
+<li>复制本段英文提示词，时长填「生成」后的秒数。生成需在平台上另行操作，本地页面不会提交任务或消耗点数。</li>
+<li>剪辑时先锁定原曲，关闭生成音轨。按歌曲时间排列画面，尾段按提示修剪。SRT 仅作剪辑标记，导出正片前关闭。生成片段的镜头切点仍需人工对齐。</li></ol>
+<a href="https://higgsfield.ai/blog/kling-4-5-multi-shot-video" target="_blank" rel="noopener">官方多镜头指南 ↗</a>
+</dialog><div role="status" hidden id="notice"></div>
+<script>
+'use strict';
+const data=/*PAYLOAD*/null;
+const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
+const m=$('music'),seek=$('scrub'),z=n=>String(n).padStart(2,'0');
+function clock(t,f=false){let q=Math.round(t*100);return z(Math.floor(q/6000))+':'+z(Math.floor(q/100)%60)+(f||q%100?'.'+z(q%100):'')}
+let t,ci=-1,si=-1,ti=-1,loop=false,frames,timer,oldCue;
+function msg(s){$('notice').textContent=s;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2400)}
+function draw(at){
+ const cv=$('shape'),w=cv.clientWidth,h=cv.clientHeight,scale=window.devicePixelRatio||1;
+ if(!w)return;
+ if(cv.width!==Math.round(w*scale)||cv.height!==Math.round(h*scale)){cv.width=w*scale;cv.height=h*scale}
+ const ctx=cv.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+ const p=w*at/t.length;
+ for(let i=0;i<w;i+=3){const y=t.wave[Math.floor(i/w*t.wave.length)]*(h-8)/205;ctx.fillStyle=i<p?t.color:'#6d7579';ctx.fillRect(i,h/2-y,1.8,2*y)}
+ ctx.fillStyle='#e9e9dd';for(const v of t.clips){const x=w*v.start/t.length;ctx.fillRect(x,0,1,6);ctx.fillRect(x,h-6,1,6)}
+ ctx.fillStyle='#fff';ctx.fillRect(Math.min(w-2,p),1,2,h-2);
+}
+function go(sec){m.currentTime=Math.max(0,Math.min(sec,t.length));render(sec)}
+function showClip(i,scroll=true){
+ ci=i;si=-1;
+ const c=t.clips[i],pane=$('clips');
+ [...pane.children].forEach((b,k)=>b.classList.toggle('active',i===k));
+ const cur=pane.children[i],r=cur.getBoundingClientRect(),p=pane.getBoundingClientRect();
+ if(scroll){
+ if(r.bottom>p.bottom+1||r.top<p.top-1)pane.scrollTop+=r.top-p.top-(p.height-r.height)/2;
+ if(r.left<p.left-1||r.right>p.right+1)pane.scrollLeft+=r.left-p.left-(p.width-r.width)/2;
+ }
+ $('clipcode').textContent=c.code+'  /  '+c.shots.length+' 镜';
+ $('clipname').textContent=c.title;
+ $('range').textContent=clock(c.start)+' – '+clock(c.end)+'　·　生成 '+c.dur+' 秒'+(c.end<c.start+c.dur?'　·　尾剪 '+(c.start+c.dur-c.end).toFixed(2)+' 秒':'');
+ $('refs').replaceChildren(...c.refs.map((n,j)=>{const ref=data.refs[n],box=el('div','refbox'),a=el('a','ref'),img=el('img'),s=el('span'),d=el('a','','↓ '+ref.file);img.src=a.href=d.href='../01_设定与资料/人物画册/图/'+ref.file;img.alt=ref.caption;a.title=ref.file+'　'+ref.caption;a.target='_blank';a.rel='noopener';d.download=c.code+'-image'+(j+1)+'-'+ref.file;s.append(el('b','', '@image'+(j+1)+' · '+z(n)),ref.name);a.append(img,s);box.append(a,d);return box}));
+ $('shots').replaceChildren(...c.shots.map(s=>{const b=el('button','shot');b.append(el('time','',clock(s.start)),el('span','',s.name));b.onclick=()=>go(s.start);return b}));
+ $('post').hidden=!c.post;$('post').textContent=c.post?'后期　'+c.post:'';
+ $('prompt').textContent=c.prompt;$('txt').href='逐段提示词/'+t.key+'/'+c.code+'.txt';
+ $('prev').disabled=ci===0; $('next').disabled=ci===t.clips.length-1;
+}
+function render(at=m.currentTime){
+ const idx=Math.max(0,t.clips.findLastIndex(c=>at>=c.start));if(idx!==ci)showClip(idx);
+ const j=Math.max(0,t.clips[ci].shots.findLastIndex(s=>at>=s.start));
+ if(j!==si){si=j;[...$('shots').children].forEach((b,k)=>b.classList.toggle('active',k===j))}
+ const cue=t.cues.findLast(c=>at>=c[0]);
+ if(cue!==oldCue){oldCue=cue;$('cue').textContent=cue?'♫  '+clock(cue[0])+'　'+cue[1]:'♫  00:00　原曲开始'}
+ $('now').textContent=clock(at,true);seek.value=at;draw(at)
+}
+function tick(){
+ if(m.paused)return;
+ if(loop && m.currentTime>=t.clips[ci].end)go(t.clips[ci].start);
+ render();frames=requestAnimationFrame(tick)
+}
+function loadTrack(i){
+ if(ti===i)return;m.pause();ti=i;t=data.tracks[i];ci=-1;si=-1;oldCue=null;$('notice').hidden=true;$('captionfiles').hidden=t.key!=='BGM01';
+ document.documentElement.style.setProperty('--c',t.color);$('title').textContent=t.title;
+ $('stats').textContent=t.clips.length+' 段　/　'+t.nshots+' 镜　/　'+clock(t.length);
+ $('genre').textContent=t.form;$('desc').textContent=t.line;$('detail').textContent='连戏提示　'+t.detail;
+ $('count').textContent=t.clips.length+' 段';
+ [...$('tracks').children].forEach((b,j)=>b.classList.toggle('active',j===i));
+ $('clips').replaceChildren(...t.clips.map((c,k)=>{let b=el('button','clip'),s=el('div');s.append(el('b','',c.title),el('time','',clock(c.start)+' – '+clock(c.end)));b.append(el('span','num ordinal',z(k+1)),s);b.onclick=()=>go(c.start);return b}));
+ $('clips').scrollTop=0;$('clips').scrollLeft=0;
+ $('length').textContent=clock(t.length);$('md').href='分镜脚本/'+t.key+'.md';$('srt2').href=$('srt').href='剪辑标记/'+t.key+'.srt';
+ m.src=$('song').href='../01_设定与资料/原声带/'+t.file;seek.max=t.length;render(0);
+}
+data.tracks.forEach((tr,i)=>{const b=el('button','');b.style.setProperty('--tc',tr.color);b.append(el('b','',tr.key),el('span','',tr.name),el('time','',clock(tr.length)));b.onclick=()=>loadTrack(i);$('tracks').append(b)});
+function toggle(){if(m.paused)m.play().catch(()=>msg('请保留整个仓库的目录结构。'));else m.pause()}
+$('play').onclick=toggle;
+m.onplay=()=>{$('play').textContent='Ⅱ';cancelAnimationFrame(frames);tick()};
+m.onpause=()=>{$('play').textContent='▶';cancelAnimationFrame(frames)};
+m.onended=()=>{if(loop){go(t.clips[ci].start);toggle()}else render(t.length)};
+m.onerror=()=>msg('找不到原曲，请保留完整目录结构。');
+seek.oninput=()=>go(+seek.value);$('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',loop=!loop)};
+$('next').onclick=()=>go(t.clips[Math.min(t.clips.length-1,ci+1)].start);$('prev').onclick=()=>go(t.clips[Math.max(0,ci-1)].start);
+$('copy').onclick=async()=>{
+ let c=t.clips[ci],ok=false;
+ try{await navigator.clipboard.writeText(c.prompt);ok=true}catch{
+ const a=el('textarea');a.value=c.prompt;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()
+ }
+ if(!ok){$('drawer').open=true;const r=document.createRange();r.selectNodeContents($('prompt'));getSelection().removeAllRanges();getSelection().addRange(r)}
+ msg(ok?'已复制 '+c.code+'　·　'+c.dur+' 秒':'已选中提示词，请按 Ctrl+C')
+};
+$('how').onclick=()=>$('help').showModal();$('close').onclick=()=>$('help').close();
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||$('help').open)return;
+ if(e.code==='Space'&&e.target.tagName!=='SUMMARY'){e.preventDefault();if(!e.repeat)toggle()}
+ if(['ArrowLeft','ArrowRight'].includes(e.code)&&e.target!==seek){e.preventDefault();let all=t.clips.flatMap(c=>c.shots),pos=all.indexOf(t.clips[ci].shots[si]);go(all[Math.max(0,Math.min(all.length-1,pos+(e.code==='ArrowLeft'?-1:1)))].start)}
+});
+loadTrack(0);new ResizeObserver(()=>draw(m.currentTime)).observe($('wave'));
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Punchy Japanese 2D cel animation, brush-ink contours, two-tone shadows, arcade cyan, hot pink and sunset rust. Crisp poses, grounded weight shifts, razor-fast follow-through, comic holds.
+Palace ballroom. Keep the black-and-white diamond pattern fixed to the floor as the camera moves.
+16:9. Use portraits for character design only. Recompose for widescreen. Animate real movement. Keep identities consistent. Clean picture without captions or titles. Silent footage for an external score.
+Shot 1 (0-3s): Wide court ballroom, @image2 snaps a whip. Diamond tiles light up in a rigid marching rhythm, racing down the floor toward @image1.
+Shot 2 (3-6s): Wheel-height chase, @image1 skates across the checkerboard, both quad skates keeping all eight wheels on the floor. Chiffon streams backward.
+Shot 3 (6-8s): At shoulder height @image1 glides past sideways and pivots backward on rolling wheels. Hold on @image2's astonished face.
+Shot 4 (8-10s): Whip down to a spinning translucent wheel. A pink diamond reflection grows at its hub until the highlight fills frame.
