@@ -1,0 +1,11 @@
+{
+  "文件": "../取景/S76-挡住照片的那张纸.png",
+  "名称": "挡住照片的那张纸",
+  "用途": "s",
+  "参考图": [
+    "../横幅/10-shen-an.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: illustration-story. One new exquisite edge-to-edge HORIZONTAL cinematic anime film still. 16:9 landscape wallpaper. This is the same original Japanese 2D anime film series as the reference stills, set in a Chinese coastal metropolis. A fresh native composition using the references for art direction, character identities where described and recurring details. Only bring in the subjects and elements actually specified for this shot. Never copy an unwanted character, pose, outfit, time of day or location from the art references.\nEarly summer at a courthouse in the same modern Chinese city. A close portrait at chest height of Shen An, the same thin dark-eyed young man of 18 in reference 1, wind-tossed black hair and plain gray clothes. The most important gesture: his two hands reverently holding a flat thick kraft document envelope directly to his chest, sealing cord wound around the two small paper buttons. White summer glare reflected on high stone steps, a tree shadow trembling across the paper. Very quiet, a real unforced glimpse of hope. No ship, mist, flowers or text.\nVisual benchmark: all the visible intricacy of a real place rendered in extraordinary theatrical anime. Deep spatial composition with a natural lens, humane scale and perfect visual storytelling. Every plane of the image worthy of close inspection, the small details inhabited, yet one strong, clearly legible visual idea. Reproduce the beautifully intricate fine linework, tactile material response, color harmony, physically truthful lighting and depth of atmosphere. Precise anime draftsmanship of hands, face and natural anatomy if people are present. Multi-layered shading and reflected light touching everything in a shared space. Crisp highlights only where they belong. A visually original moment, never a flat photograph or plastic 3D. Age-appropriate, modest and fully clothed for all characters. No text except where explicitly requested, no explanation, no title or signature, no watermarks, no split screen, no framing, no letterbox bars, no artwork overlaid.",
+  "尺寸": "1672x941"
+}

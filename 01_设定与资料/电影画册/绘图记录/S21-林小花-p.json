@@ -1,0 +1,12 @@
+{
+  "文件": "../竖幅/S21-林小花.png",
+  "名称": "林小花",
+  "用途": "p",
+  "参考图": [
+    "../取景/S21-林小花.png",
+    "../参考/林燃-造型.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: identity-preserve. ONE extremely detailed, full-bleed vertical 2:3 portrait of Lin Ran undercover as Lin Xiaohua, heroine of an original Chinese novel. Reference 1 is the EXACT moment, street, clothing and face to preserve. Use reference 2 for the same girl's underlying face and the exquisite detail of light and real-life textures if needed, but none of the school clothes or day scenery. Place the camera at standing chest level at a natural 55mm focal length. Compose a full-length illustration of this same lively dark-eyed anime girl, showing her entire black bob with one side tucked behind her ear, slim camel trench coat from collar to hem, elegant cream knit dress to the knees and both ordinary flat shoes grounded on stone, with breathing space above and below. She stands outside the art gallery in the evening city with a little milk tea on the ledge. One small hand touches the collar with its discreet tiny radio pin, as if trying not to laugh. City lights caught in the windows and on the damp sidewalk. Beautiful delicate hand-drawn 2D anime face with the same warm cheeks, eye reflections and strands. This set of eyes is about to give away the disguise. Protect natural body proportions. Do not add characters, gloves, weapons, magic, lettering, signature or panel border.",
+  "尺寸": "1024x1536"
+}

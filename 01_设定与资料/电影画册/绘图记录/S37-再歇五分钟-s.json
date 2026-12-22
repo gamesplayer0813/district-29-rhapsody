@@ -1,0 +1,12 @@
+{
+  "文件": "../取景/S37-再歇五分钟.png",
+  "名称": "再歇五分钟",
+  "用途": "s",
+  "参考图": [
+    "../横幅/04-chen-duoduo.png",
+    "../横幅/03-su-xiaonuan.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: illustration-story. One new exquisite edge-to-edge HORIZONTAL cinematic anime film still. 16:9 landscape wallpaper. This is the same original Japanese 2D anime film series as the reference stills, set in a Chinese coastal metropolis. A fresh native composition using the references for art direction, character identities where described and recurring details. Only bring in the subjects and elements actually specified for this shot. Never copy an unwanted character, pose, outfit, time of day or location from the art references.\nUnder a huge indoor stadium canopy, one bright shared moment during a timeout. A gentle overhead three-quarter view of Chen Duoduo from 1 with twin hair buns and pink lace dress offering four individually wrapped tiny lemon-yellow candies on her open palm. Seated cross-legged on the stone beside her is Su Xiaonuan from 2 in her white shirt, a small blue ice pack against her clothed left ribs and a hairline crack in one eyeglass. Her enormous steel slab sword stands at her back. Both smile conspiratorially at each other, empty hands apart from the candies and ice. No cake, no heart staff, no street or sea. Deep blue spectator rows.\nVisual benchmark: all the visible intricacy of a real place rendered in extraordinary theatrical anime. Deep spatial composition with a natural lens, humane scale and perfect visual storytelling. Every plane of the image worthy of close inspection, the small details inhabited, yet one strong, clearly legible visual idea. Reproduce the beautifully intricate fine linework, tactile material response, color harmony, physically truthful lighting and depth of atmosphere. Precise anime draftsmanship of hands, face and natural anatomy if people are present. Multi-layered shading and reflected light touching everything in a shared space. Crisp highlights only where they belong. A visually original moment, never a flat photograph or plastic 3D. Age-appropriate, modest and fully clothed for all characters. No text except where explicitly requested, no explanation, no title or signature, no watermarks, no split screen, no framing, no letterbox bars, no artwork overlaid.",
+  "尺寸": "1672x941"
+}

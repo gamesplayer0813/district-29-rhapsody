@@ -1,0 +1,11 @@
+{
+  "文件": "../取景/S71-晴港镇.png",
+  "名称": "晴港镇",
+  "用途": "s",
+  "参考图": [
+    "../横幅/94-bai-lu-island.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: illustration-story. One new exquisite edge-to-edge HORIZONTAL cinematic anime film still. 16:9 landscape wallpaper. This is the same original Japanese 2D anime film series as the reference stills, set in a Chinese coastal metropolis. A fresh native composition using the references for art direction, character identities where described and recurring details. Only bring in the subjects and elements actually specified for this shot. Never copy an unwanted character, pose, outfit, time of day or location from the art references.\nThe pastel island from reference 1. Bai Lu, same youthful dark eyes and low ponytail, in oatmeal cardigan, cream blouse, calf-length khaki skirt and plain white canvas shoes, alone at the center of an unnaturally perfect deserted bakery street. A tear rolls down her cheek. Delicate impossibly soft cotton vines with tiny white tufts and chalk-pastel petals sprout from the paving stones spreading a warm pale golden tide down the empty street. Quiet horror expressed only in how beautiful, kind and false the world looks. Cotton, green shutters and tiny loaves in the pastry shop. No visible harm.\nVisual benchmark: all the visible intricacy of a real place rendered in extraordinary theatrical anime. Deep spatial composition with a natural lens, humane scale and perfect visual storytelling. Every plane of the image worthy of close inspection, the small details inhabited, yet one strong, clearly legible visual idea. Reproduce the beautifully intricate fine linework, tactile material response, color harmony, physically truthful lighting and depth of atmosphere. Precise anime draftsmanship of hands, face and natural anatomy if people are present. Multi-layered shading and reflected light touching everything in a shared space. Crisp highlights only where they belong. A visually original moment, never a flat photograph or plastic 3D. Age-appropriate, modest and fully clothed for all characters. No text except where explicitly requested, no explanation, no title or signature, no watermarks, no split screen, no framing, no letterbox bars, no artwork overlaid.",
+  "尺寸": "1672x941"
+}

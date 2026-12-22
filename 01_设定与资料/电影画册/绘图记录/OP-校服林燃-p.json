@@ -1,0 +1,12 @@
+{
+  "文件": "../竖幅/OP-校服林燃.png",
+  "名称": "林燃 · 放学路上",
+  "用途": "p",
+  "参考图": [
+    "../参考/粉红笔帽.png",
+    "../参考/林燃-造型.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: identity-preserve. A full-height 2:3 VERTICAL film art portrait, the third shot of the same moment. Keep the same sweet, distinctly feminine teenage heroine, Lin Ran, face, expressive dark eyes with one enthusiastic spark, cheeky delighted grin with the smallest glimpse of a canine, small rising wisps above her black rounded ear-length bob, the navy school blazer with fine piping, small navy ribbon, ivory blouse, pleated knee-length navy skirt, white socks and worn off-white school sneakers. Preserve the canvas schoolbag on her shoulder and the movement in reference 1 as one hand lifts its strap the slightest bit. Keep her complete body comfortably upright from head to both shoes with room above every wisp and below her feet, fully in frame, natural posture, accurate gentle proportions, eye level camera. This time give us a new portrait composition, her head still turning toward the sound just to the left of the frame. A single very small clear ballpoint with a bubblegum pink cap just in front of the leading white sneaker, a corner of one exercise notebook at far left below. Same rusted red roll-up shutter, trail of gold on the bluestone and old brick, glimpse down the sloping lane to a bay and real city. The SAME extraordinary theatrical hand-drawn 2D anime finish plus extremely true real-world material details, hair catching fine light, crisp shadows, luminous skin and soft reflected glow. One continuous lovely still, no writing, borders or effects, no other figure. Absolutely no camera tilt, crouch or close-up.",
+  "尺寸": "1024x1536"
+}

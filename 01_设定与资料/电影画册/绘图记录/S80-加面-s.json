@@ -1,0 +1,13 @@
+{
+  "文件": "../取景/S80-加面.png",
+  "名称": "加面",
+  "用途": "s",
+  "参考图": [
+    "../横幅/93-lin-arcade.png",
+    "../横幅/28-liang-dahai.png",
+    "../参考/林燃-造型.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: illustration-story. One new exquisite edge-to-edge HORIZONTAL cinematic anime film still. 16:9 landscape wallpaper. This is the same original Japanese 2D anime film series as the reference stills, set in a Chinese coastal metropolis. A fresh native composition using the references for art direction, character identities where described and recurring details. Only bring in the subjects and elements actually specified for this shot. Never copy an unwanted character, pose, outfit, time of day or location from the art references.\nThe closing image. From inside the open doorway of an expanded wood-fronted neighborhood ramen shop at evening, a row of glowing amber paper lanterns, navy curtain and the edge of a long plain red paper banner. Through warm steam, girl from 1 and 3 rounding the corner of the bluestone street, exhilarated and running towards home, a little dusty, short black hair dishevelled, navy athletic jacket and ordinary sneakers, joyful open laughing smile. Her RIGHT hand, with a thin old dark brown scar across its palm, raised high in greeting. The real focus is the recognition in her eyes. Outside in cool blue deepening dusk the shop lights are reflected on the uneven tiles, a welcoming thick black mat on the threshold. A white bowl with double roasted chashu on the edge of a honey-colored table in the foreground. Retain empty space to run into, no glass of lemonade, no other fully depicted character, no lettering.\nVisual benchmark: all the visible intricacy of a real place rendered in extraordinary theatrical anime. Deep spatial composition with a natural lens, humane scale and perfect visual storytelling. Every plane of the image worthy of close inspection, the small details inhabited, yet one strong, clearly legible visual idea. Reproduce the beautifully intricate fine linework, tactile material response, color harmony, physically truthful lighting and depth of atmosphere. Precise anime draftsmanship of hands, face and natural anatomy if people are present. Multi-layered shading and reflected light touching everything in a shared space. Crisp highlights only where they belong. A visually original moment, never a flat photograph or plastic 3D. Age-appropriate, modest and fully clothed for all characters. No text except where explicitly requested, no explanation, no title or signature, no watermarks, no split screen, no framing, no letterbox bars, no artwork overlaid.",
+  "尺寸": "1672x941"
+}

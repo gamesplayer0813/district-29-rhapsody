@@ -1,0 +1,12 @@
+{
+  "文件": "../设定/50-liu-shenghui.png",
+  "名称": "刘盛辉",
+  "用途": "v",
+  "参考图": [
+    "../竖幅/50-liu-shenghui.png",
+    "../横幅/50-liu-shenghui.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: identity-preserve. Draw ONE professional wide full-color film production character rotation sheet for an original prestige 2D anime. The exact same subject as reference 1 (full-length costume master) and 2 (face, lighting detail only). 刘盛辉 / 盛辉老板. No other person, no bystanders.\nA 2.5:1 wide LANDSCAPE sheet. FIVE and only FIVE small full-body figures of THIS one identity, centered in separate imaginary equally wide columns. Turn like a rigid turntable through a half-circle. From left to right: (1) perfectly front, looking straight at viewer, (2) front three-quarter turned 45 degrees with the nose pointing screen RIGHT, (3) exact right-facing side profile, (4) 135 degrees rear three-quarter still turning away in the same direction, (5) exact straight BACK, back of head and heels visible. Full scalp, hair tips and footwear in ALL five columns. Same scale and ground line. Leave clean white breathing room between the five views and at the edges. No panels, captions, dividers, text, extra busts, inset portraits or emblems unrelated to clothing. \nNeutral relaxed stance standing on both feet, arms relaxed at sides. Keep every garment, worn accessory, shape, age, face, hair detail and color consistent, including asymmetric accessories as they turn in space. Omit detachable large handheld objects like weapons, food, luggage in the hands and tools; retain worn equipment. No handheld mirror.\nRender the distinct age and anatomy tastefully, family friendly and fully clothed as shown. Faithful to the detailed luminous Japanese two-dimensional ANIME drawing in the references: delicate lively linework, sophisticated painterly gradients and crisp folds, fine hair strands, true cloth and metal textures. High-detail anime faces with subtle warm reflected light. Use consistent clean warm softbox illumination on the figures against one smooth pure white studio field, only tiny contact shadows, no surrounding scenery or action effects. No 3D, simplified cartoon or live-action photography.",
+  "尺寸": "1774x887"
+}

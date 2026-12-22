@@ -1,0 +1,12 @@
+{
+  "文件": "../取景/S56-一步的距离.png",
+  "名称": "一步的距离",
+  "用途": "s",
+  "参考图": [
+    "../横幅/03-su-xiaonuan.png",
+    "../横幅/01-lin-ran.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: illustration-story. One new exquisite edge-to-edge HORIZONTAL cinematic anime film still. 16:9 landscape wallpaper. This is the same original Japanese 2D anime film series as the reference stills, set in a Chinese coastal metropolis. A fresh native composition using the references for art direction, character identities where described and recurring details. Only bring in the subjects and elements actually specified for this shot. Never copy an unwanted character, pose, outfit, time of day or location from the art references.\nAn intimate portrait set in a full power outage on a wet bluestone street at night, over the blurred white lace shoulder of Lin Ran from 2 at the extreme edge. Main subject Su Xiaonuan from 1 lowers her chin and one eye disappears behind a blade of reflected white light across thin-rimmed round glasses covered in rain droplets. Eyes red with unshed tears, hand gripping the textured hilt of a huge door-wide sword at rest in a puddle. Soft crimson emergency beacon on one side and a distant pair of white headlights. No sunlight, no active magic.\nVisual benchmark: all the visible intricacy of a real place rendered in extraordinary theatrical anime. Deep spatial composition with a natural lens, humane scale and perfect visual storytelling. Every plane of the image worthy of close inspection, the small details inhabited, yet one strong, clearly legible visual idea. Reproduce the beautifully intricate fine linework, tactile material response, color harmony, physically truthful lighting and depth of atmosphere. Precise anime draftsmanship of hands, face and natural anatomy if people are present. Multi-layered shading and reflected light touching everything in a shared space. Crisp highlights only where they belong. A visually original moment, never a flat photograph or plastic 3D. Age-appropriate, modest and fully clothed for all characters. No text except where explicitly requested, no explanation, no title or signature, no watermarks, no split screen, no framing, no letterbox bars, no artwork overlaid.",
+  "尺寸": "1672x941"
+}
