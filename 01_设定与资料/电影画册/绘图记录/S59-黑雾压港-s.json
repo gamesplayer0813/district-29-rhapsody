@@ -1,0 +1,12 @@
+{
+  "文件": "../取景/S59-黑雾压港.png",
+  "名称": "黑雾压港",
+  "用途": "s",
+  "参考图": [
+    "../横幅/07-black-knight.png",
+    "../横幅/66-lao-cai.png"
+  ],
+  "工具": "内置 imagegen",
+  "prompt": "Use case: illustration-story. One new exquisite edge-to-edge HORIZONTAL cinematic anime film still. 16:9 landscape wallpaper. This is the same original Japanese 2D anime film series as the reference stills, set in a Chinese coastal metropolis. A fresh native composition using the references for art direction, character identities where described and recurring details. Only bring in the subjects and elements actually specified for this shot. Never copy an unwanted character, pose, outfit, time of day or location from the art references.\nA massive coastal city at the start of a cold November squall, seen down a west-facing ridge street at blue hour. Heavy lead-black mist and rain cover the port and shipping cranes. Half the floodlights on a distant sea wall all suddenly extinguished, a serrated edge of darkness down the coast. Three white signal flares describe thin arcs against the clouds and a single distant orange glow. Hear the first big raindrops hitting the cobbles in foreground. No figures, armor, creatures, visible violence or captions.\nVisual benchmark: all the visible intricacy of a real place rendered in extraordinary theatrical anime. Deep spatial composition with a natural lens, humane scale and perfect visual storytelling. Every plane of the image worthy of close inspection, the small details inhabited, yet one strong, clearly legible visual idea. Reproduce the beautifully intricate fine linework, tactile material response, color harmony, physically truthful lighting and depth of atmosphere. Precise anime draftsmanship of hands, face and natural anatomy if people are present. Multi-layered shading and reflected light touching everything in a shared space. Crisp highlights only where they belong. A visually original moment, never a flat photograph or plastic 3D. Age-appropriate, modest and fully clothed for all characters. No text except where explicitly requested, no explanation, no title or signature, no watermarks, no split screen, no framing, no letterbox bars, no artwork overlaid.",
+  "尺寸": "1672x941"
+}
